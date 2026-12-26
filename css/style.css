@@ -1,0 +1,279 @@
+@font-face{font-family:Cormorant;src:url(../fonts/cormorant.ttf);font-display:swap;font-weight:500}
+@font-face{font-family:Cormorant;src:url(../fonts/cormorant-italic.ttf);font-display:swap;font-weight:500;font-style:italic}
+@font-face{font-family:Manrope;src:url(../fonts/manrope.ttf);font-display:swap;font-weight:500}
+@font-face{font-family:Manrope;src:url(../fonts/manrope-regular.ttf);font-display:swap;font-weight:400}
+:root {
+  --pine:#192e27;
+  --linen:#f7f3e9;
+  --gold:#e4cba2;
+  --gutter:6.25vw;
+  --display:Cormorant, Georgia, serif;
+  scroll-behavior:smooth;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,ul {margin:0}
+body {font:400 17px/1.65 Manrope,Arial,sans-serif; background:var(--linen);color:var(--pine)}
+a,button {color:inherit;text-decoration:none;touch-action:manipulation}
+button,input,select {font:inherit;color:inherit}
+button {border:none;background:none;cursor:pointer;padding:0}
+a,button,.circle {transition:color .25s,background-color .25s,border-color .25s}
+:focus-visible {outline:3px solid #ca8636;outline-offset:5px}
+img {display:block;width:100%;height:auto;object-fit:cover;background:#343e32}
+svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sprite {position:absolute;width:0;height:0}
+.skip {position:fixed;left:1em;top:-8em;background:white;z-index:10;padding:10px}
+.skip:focus {top:1em}
+.wrap {width:min(calc(100% - 2 * var(--gutter)),1540px);margin-inline:auto}
+.block {padding-block:clamp(80px,8.5vw,160px)}
+.dark {background:var(--pine);color:var(--linen)}
+h1,h2,h3,.brand,.caption {font:500 1em/1 var(--display)}
+h2 {font-size:clamp(56px,5.6vw,96px);letter-spacing:-.04em;margin-bottom:32px}
+.kicker {font:500 12px/1.5 Manrope,sans-serif;text-transform:uppercase;letter-spacing:.2em;display:inline-flex;align-items:center;gap:12px}
+p.kicker {margin-bottom:24px}
+p.kicker::before {content:"";width:44px;height:1px;background:currentColor}
+p+p {margin-top:18px}
+.pill,.text-link,.scroll,.phone,.brand {display:inline-flex;align-items:center;gap:12px}
+.pill,.text-link,.scroll,.phone,nav {font:500 15px/1.45 Manrope,sans-serif}
+.pill {border-radius:80px;padding:0 30px;background:var(--pine);color:var(--linen);min-height:60px;justify-content:center}
+.pill:hover {background:#354f41}
+.text-link {padding-block:10px 8px;border-bottom:1px solid currentColor}
+.text-link svg {transform:rotate(-45deg);transition:transform .28s}
+.text-link:hover svg {transform:translate(3px,-3px) rotate(-45deg)}
+.circle {border-radius:50%;border:1px solid #ffffff85;width:52px;height:52px;display:grid;place-items:center}
+button.circle:hover,.scroll:hover .circle {color:var(--pine);background:var(--linen)}
+/* Навигация */
+header {position:absolute;inset:0 0 auto;z-index:3;color:var(--linen)}
+.bar,nav,footer,.hero-bottom,.controls,.count,.actions {display:flex;align-items:center}
+.bar,footer,.hero-bottom {justify-content:space-between}
+.bar {height:clamp(90px,7.4vw,125px);border-bottom:1px solid #fff4}
+.brand {font-size:clamp(29px,2.25vw,42px);letter-spacing:-.035em;white-space:nowrap}
+.brand svg {width:1.46em;height:1.46em;stroke-width:1.4}
+nav {gap:clamp(24px,3vw,60px)}
+nav a {padding-block:12px}
+nav a:hover,.phone:hover,.contacts a:hover,.hero .text-link:hover {color:var(--gold)}
+.phone {gap:10px;letter-spacing:.02em}
+.phone svg {width:19px}
+.burger {display:none}
+/* Первый экран */
+.hero {isolation:isolate;position:relative;background:#141612;color:var(--linen);overflow:hidden}
+.slides,.slides::after,.slides img {position:absolute;inset:0}
+.slides {z-index:-1}
+.slides img {height:100%;opacity:0;object-position:55% center;transition:opacity .7s ease}
+.slides img.active {opacity:1}
+.slides::after {
+  content:"";
+  background:linear-gradient(180deg,#070906a8,transparent 27%,transparent 68%,#070906bd),
+             linear-gradient(90deg,rgba(8,12,10,.64),rgba(8,12,10,.48) 32%,transparent 69%);
+}
+.hero-inner {min-height:clamp(680px,100vh,1160px);min-height:clamp(680px,100svh,1160px);position:relative;display:grid;align-items:center;padding-block:140px 115px}
+.intro > * {animation:appear .72s cubic-bezier(.2,.7,.25,1) backwards}
+.intro h1 {animation-delay:.08s}
+.intro p {animation-delay:.16s}
+.intro .actions {animation-delay:.24s}
+@keyframes appear {from {opacity:0;transform:translateY(12px)}to {opacity:1;transform:none}}
+.location {color:var(--gold);gap:10px}
+.location svg {width:18px;height:18px}
+h1 {font-size:clamp(96px,9.65vw,174px);line-height:1.04;letter-spacing:-.035em;margin:15px 0 24px -.035em}
+h1 i {font-size:.89em}
+.intro p {font-size:clamp(19px,1.52vw,28px);line-height:1.5;letter-spacing:-.01em}
+.actions {gap:36px;margin-top:clamp(34px,3.2vw,58px)}
+.hero .pill {background:var(--linen);color:#18221b}
+.hero .pill:hover {background:var(--gold)}
+.hero-bottom {position:absolute;inset:auto 0 clamp(32px,5.5vh,68px)}
+.scroll {font-size:14px;gap:14px}
+.scroll .circle {width:42px;height:42px;transform:rotate(90deg)}
+.controls {gap:12px}
+.caption {font-style:italic;font-size:26px;margin-right:22px}
+.count {gap:14px;margin-right:20px;font:500 14px Manrope,sans-serif;color:#dedbd2;font-variant-numeric:tabular-nums}
+.count span {color:white}
+.track {background:#ffffff59;width:clamp(75px,7.5vw,145px);height:2px}
+.track::after {display:block;content:"";height:100%;width:var(--progress,33.33%);transition:width .5s;background:var(--linen)}
+.prev svg {transform:rotate(180deg)}
+/* Кухня и меню */
+.split,#panel {display:grid;grid-template-columns: .9fr 1fr;align-items:center;gap:9%}
+.story p {max-width:51ch}
+.story .text-link,.contacts .text-link {margin-top:22px}
+.chef {aspect-ratio:1/1.04}
+#menu .block {display:grid;grid-template-columns:auto 1fr;align-items:center;row-gap:52px}
+#menu h2 {margin:0}
+.tabs {display:flex;justify-content:end;gap:8px;flex-wrap:wrap}
+.tabs button {padding:12px 24px;border-radius:50px;border:1px solid #f7f3e966;font-size:15px;font-weight:500}
+.tabs button:hover {border-color:var(--linen)}
+.tabs [aria-selected=true] {background:var(--linen);color:var(--pine)}
+#panel {grid-column:1/-1;gap:7%;grid-template-columns: .82fr 1fr}
+#panel img {aspect-ratio:1;object-position:88% 50%}
+.dishes {list-style:none;padding:0}
+.dishes li {border-top:1px solid #f7f3e94d;padding:clamp(16px,1.55vw,32px) 0}
+.dishes li:last-child {border-bottom:1px solid #f7f3e94d}
+.dishes li>div {display:flex;gap:20px;align-items:baseline;justify-content:space-between}
+h3 {font-size:clamp(27px,2.3vw,42px);line-height:1.12;letter-spacing:-.02em}
+.price {font-size:18px;font-weight:500;color:var(--gold);white-space:nowrap}
+.dishes p {font-size:15px;margin-top:8px;color:#dedfd6}
+.weight {display:inline-block;margin-left:10px;color:var(--gold)}
+/* Бронирование */
+#booking {grid-template-columns:.8fr 1.2fr;gap:7%}
+.note {font-size:14px;color:#556255}
+.fields {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 14px;margin-bottom:30px}
+label {grid-column:span 2;font-size:14px;font-weight:500}
+label:nth-child(n+4) {grid-column:span 3}
+input,select {display:block;background:transparent;height:53px;width:100%;min-width:0;padding:0 12px;font:400 16px Manrope,sans-serif;border:1px solid #788579;border-radius:8px;margin-top:7px}
+input:focus,select:focus {outline:2px solid var(--pine);outline-offset:1px}
+label small {display:block;color:#9e291c;font-size:13px;margin-top:4px}
+[aria-invalid=true] {border-color:#9e291c}
+dialog {width:min(90%,520px);border:0;border-radius:12px;text-align:center;padding:56px 32px;background:var(--linen);color:var(--pine)}
+dialog::backdrop {background:#0b140fc9;backdrop-filter:blur(4px)}
+dialog[open] {animation:appear .35s both}
+dialog h2 {font-size:clamp(38px,4vw,52px);margin-bottom:24px}
+dialog .pill {margin-top:30px;min-height:48px}
+.close {position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center}
+.seal {width:64px;height:64px;padding:16px;border:1px solid currentColor;border-radius:50%;margin-bottom:22px}
+#summary {overflow-wrap:anywhere}
+body:has(dialog[open]) {overflow:hidden}
+/* Контакты */
+.contacts {display:grid;grid-template-columns:55% 45%}
+.contacts img {height:100%;object-position:70% 50%}
+.contacts .block {padding-left:7vw;padding-block:clamp(68px,6.5vw,140px)}
+footer {padding-block:38px;gap:22px}
+footer small {font-size:13px}
+footer .circle {flex:none;transform:rotate(-90deg);border-color:#192e2780}
+footer .circle:hover {background:var(--pine);color:var(--linen)}
+@media (max-width:1100px) {
+  :root {--gutter:5vw}
+  nav {gap:20px;font-size:14px}
+  .phone {font-size:14px}
+  .split,#panel,#booking {gap:5%}
+  .fields label {grid-column:span 3}
+  .fields label:first-child {grid-column:span 6}
+  .tabs button {padding:10px 18px}
+  .chef {height:100%}
+}
+@media (max-width:920px) {
+  .bar {height:82px}
+  .burger {display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;margin-left:20px}
+  .burger span::before,.burger span::after {content:"";display:block;width:27px;height:1.5px;background:currentColor;transition:transform .28s}
+  .burger span::before {transform:translateY(-4px)}
+  .burger span::after {transform:translateY(4px)}
+  [aria-expanded=true] span::before {transform:translateY(.75px) rotate(45deg)}
+  [aria-expanded=true] span::after {transform:translateY(-.75px) rotate(-45deg)}
+  .phone {margin-left:auto;min-height:44px}
+  nav {display:none;position:absolute;inset:100% 0 auto;background:var(--pine);padding:12px var(--gutter) 32px}
+  header.open {background:var(--pine)}
+  .open nav {display:grid;gap:0;box-shadow:0 40px 60px #0005;max-height:calc(100dvh - 82px);overflow:auto}
+  nav a {font:500 30px/1.3 var(--display);border-bottom:1px solid #fff3}
+  .slides::after {background:linear-gradient(#0b100ac9,transparent 65%,#0b100ad9),linear-gradient(90deg,#0b100acc,#0b100a85 48%,transparent 84%)}
+  .slides img {object-position:58% center}
+  h1 {font-size:11.2vw}
+  body {font-size:16px}
+  .actions {gap:24px}
+  .pill {min-height:54px;padding-inline:22px}
+  .caption,.count {margin-right:5px}
+  .caption {font-size:22px}
+  .circle {width:46px;height:46px}
+  .tabs button {font-size:14px;padding:10px 14px}
+  #panel {grid-template-columns:.7fr 1fr}
+  #panel img {height:100%;object-position:74% center}
+  .contacts {grid-template-columns:1fr 1fr}
+  footer small {max-width:32ch}
+}
+@media (max-width:760px) {
+  :root {--gutter:6vw}
+  .split,#panel,#booking,.contacts,#menu .block {grid-template-columns:100%;gap:34px}
+  .block {padding-block:62px}
+  h2 {font-size:clamp(48px,10vw,62px);margin-bottom:22px}
+  .scroll {display:none}
+  .controls {width:100%}
+  .caption {margin-right:auto}
+  .chef,#panel img {height:auto;aspect-ratio:1.35}
+  #panel img {aspect-ratio:1.65;object-position:80% center}
+  .tabs {justify-content:start;gap:8px}
+  .dishes li {padding:20px 0}
+  .dishes p {font-size:14px}
+  .price {font-size:16px}
+  .contacts {gap:0}
+  .contacts img {height:auto;aspect-ratio:1.3}
+  .contacts .block {padding:54px var(--gutter)}
+  footer {flex-wrap:wrap}
+  footer small {order:3;max-width:none;width:100%}
+}
+@media (max-width:640px) {
+  .brand {font-size:26px;gap:9px}
+  .bar {height:74px}
+  .phone {justify-content:center;width:44px}
+  .phone svg {width:21px}
+  .phone span {display:none}
+  .burger {margin-left:6px}
+  .hero {background:#121510}
+  .hero-inner {display:block;padding:clamp(106px,14svh,148px) 0 310px;min-height:100svh}
+  .slides {top:32%}
+  .slides img {object-position:73% center}
+  .slides::after {background:linear-gradient(#121510 0%,rgba(18,21,16,.91) 12%,rgba(18,21,16,.55) 29%,transparent 53%,transparent 70%,#090d09ed)}
+  .kicker {font-size:11px}
+  .location {gap:7px}
+  .location svg {width:16px}
+  h1 {font-size:18.4vw;margin-block:10px 16px}
+  .intro p {font-size:clamp(16px,4.35vw,19px)}
+  .actions {gap:18px;margin-top:24px}
+  .actions a {font-size:14px}
+  .actions .pill {min-height:50px;padding-inline:18px;gap:8px}
+  .actions .text-link {gap:5px;padding-block:6px}
+  .actions svg {width:18px}
+  .hero-bottom {bottom:26px}
+  .controls {gap:9px}
+  .count {gap:8px;font-size:12px}
+  .track {width:40px}
+  .caption {font-size:21px;line-height:1.1}
+  .circle {width:44px;height:44px;flex:none}
+  .fields {gap:16px 10px}
+  .fields label:nth-child(n+4) {grid-column:span 6}
+  form .pill {width:100%}
+  input,select {padding-inline:9px}
+}
+@media (max-width:450px) {
+  .actions {gap:14px}
+  .actions .pill {padding-inline:14px}
+  .actions a {font-size:13px}
+  .actions .text-link {white-space:nowrap}
+  .actions .text-link svg {display:none}
+  .count {display:none}
+  .caption {font-size:22px}
+}
+@media (max-width:365px) {
+  .actions .pill svg {display:none}
+  .actions {gap:10px}
+  .actions a {font-size:12px}
+  .actions .pill {padding-inline:11px}
+  .intro p {font-size:15px}
+  .brand {font-size:24px}
+}
+/* Движение при открытии и взаимодействии */
+@keyframes settle {from {transform:scale(1.055)}}
+@keyframes lift {from {opacity:.15;transform:translateY(22px)}}
+@keyframes unfold {from {opacity:.4;clip-path:inset(0 0 14% 0)}to {opacity:1;clip-path:inset(0)}}
+@keyframes tick {from {stroke-dashoffset:24}to {stroke-dashoffset:0}}
+@media (prefers-reduced-motion:no-preference) {
+  .slides img.active {animation:settle 2.8s cubic-bezier(.22,.7,.3,1)}
+  .enter {animation:lift .72s cubic-bezier(.2,.7,.25,1)}
+  img.enter,.open nav {animation:unfold .68s cubic-bezier(.2,.7,.25,1)}
+  .open nav {animation-duration:.28s}
+  .open nav a {animation:appear .34s backwards}
+  .open nav a:nth-child(2) {animation-delay:.04s}
+  .open nav a:nth-child(3) {animation-delay:.08s}
+  .open nav a:nth-child(4) {animation-delay:.12s}
+  .dishes li {animation:appear .42s ease-out backwards}
+  .dishes li:nth-child(2) {animation-delay:.05s}
+  .dishes li:nth-child(3) {animation-delay:.1s}
+  .dishes li:nth-child(4) {animation-delay:.15s}
+  .pill,button.circle {transition:background-color .25s,color .25s,transform .22s}
+  .pill:active,button.circle:active {transform:scale(.96)}
+  dialog[open] .seal path {stroke-dasharray:24;animation:tick .48s .18s ease-out backwards}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .pill:hover:not(:active) {transform:translateY(-3px)}
+  nav a {position:relative}
+  nav a::after {content:"";position:absolute;inset:auto 0 6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .28s}
+  nav a:hover::after {transform:scaleX(1)}
+}
+@media (prefers-reduced-motion:reduce) {
+  :root {scroll-behavior:auto}
+  *,*::before,*::after {transition:none!important;animation:none!important}
+}
